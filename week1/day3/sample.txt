@@ -1,0 +1,3 @@
+Python is a popular programming language. Python is easy to read, and many people learn Python as their first language.
+Programming is a skill, and every skill improves with practice. The best way to learn is to write code, break the code, and fix the code.
+Learning is easier when you build small projects. Small projects teach you more than long lessons.
