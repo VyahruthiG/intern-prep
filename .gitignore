@@ -5,3 +5,4 @@ venv/
 .venv/
 .vscode/
 scratch.py
+week1/day3/contacts.json
