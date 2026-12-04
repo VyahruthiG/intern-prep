@@ -52,6 +52,14 @@ class ContactBook:
                 results[name] = phone
         return results
 
+    def search_by_phone(self, digits):
+        digits = digits.strip()
+        results = {}
+        for name, phone in self.contacts.items():
+            if digits in phone:
+                results[name] = phone
+        return results
+
     def delete(self, name):
         name = name.strip().lower()
         for saved_name in list(self.contacts):
@@ -73,7 +81,8 @@ def main():
         print("2. Search contact")
         print("3. Delete contact")
         print("4. List all contacts")
-        print("5. Quit")
+        print("5. Search by phone")
+        print("6. Quit")
         choice = input("Choose: ").strip()
 
         if choice == "1":
@@ -109,6 +118,16 @@ def main():
                 for name, phone in contacts.items():
                     print(f"{name:<20}{phone:<15}")
         elif choice == "5":
+            digits = input("Phone digits to search (press Enter to cancel): ")
+            if digits.strip() == "":
+                print("Search cancelled.")
+                continue
+            results = book.search_by_phone(digits)
+            if len(results) == 0:
+                print("No contact found.")
+            for name, phone in results.items():
+                print(f"{name}: {phone}")
+        elif choice == "6":
             print("Goodbye!")
             break
         else:
