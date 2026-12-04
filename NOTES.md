@@ -15,3 +15,7 @@
 - Did: turned the contacts book into a ContactBook class, added try/except for a missing or damaged JSON file and for bad input, set up a virtual environment with requirements.txt, and used a .env file (with .env.example committed) through python-dotenv.
 - Confused me: why the class raises ValueError while the menu code prints the message instead of the class printing it.
 - Want to ask: When a project grows, should every project always get its own virtual environment?
+## Week 1, Day 5
+- Did: created the feature/search branch, added search-by-phone to ContactBook, opened and merged a pull request, then created a merge conflict on purpose between two branches and resolved it. Learning topics (merge theory, README writing) still to cover.
+- Confused me: what HEAD and the <<<<<<< ======= >>>>>>> markers mean in a conflict, and why branch-a merged cleanly but branch-b conflicted.
+- Want to ask: in a real team, who normally merges a pull request, and when would you use squash merge instead of a normal merge?
