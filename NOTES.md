@@ -19,3 +19,11 @@
 - Did: created the feature/search branch, added search-by-phone to ContactBook, opened and merged a pull request, then created a merge conflict on purpose between two branches and resolved it. Learning topics (merge theory, README writing) still to cover.
 - Confused me: what HEAD and the <<<<<<< ======= >>>>>>> markers mean in a conflict, and why branch-a merged cleanly but branch-b conflicted.
 - Want to ask: in a real team, who normally merges a pull request, and when would you use squash merge instead of a normal merge?
+## Week 1, Day 6
+- Did: called the Open-Meteo weather API with requests and printed the result neatly, then created a free Groq account, stored the key in .env, and wrote a script that sends one question to an LLM and prints the answer.
+- Confused me: how my .env.example ended up with a fake value that looked like a real key, and why the model name stopped working for many tutorials (Groq retired older models in August 2026).
+- Want to ask: how do production apps keep API keys safe when many developers share a project?
+
+## Week 1 summary
+- What I can now do: write small Python programs with functions, loops, dictionaries, classes and files; use Git with branches, pull requests and merge conflicts; use a virtual environment and .env; call an API with requests; send a question to an LLM from code.
+- What is still unclear: classes and self, list comprehensions and CSV files, and how teams keep API keys safe when many people share a project.
