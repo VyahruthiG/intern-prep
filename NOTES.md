@@ -27,3 +27,10 @@
 ## Week 1 summary
 - What I can now do: write small Python programs with functions, loops, dictionaries, classes and files; use Git with branches, pull requests and merge conflicts; use a virtual environment and .env; call an API with requests; send a question to an LLM from code.
 - What is still unclear: classes and self, list comprehensions and CSV files, and how teams keep API keys safe when many people share a project.
+
+
+
+## Week 2, Day 1
+- Did: installed FastAPI and uvicorn in a new virtual environment, built /hello, /add and /greet/{name}, and tried each one in the browser, in /docs and with curl. Worked on a branch and merged it with a pull request.
+- Confused me: the difference between a path parameter and a query parameter, and how FastAPI produces the 422 error without me writing any checking code.
+- Want to ask: why does uvicorn need to run separately from FastAPI, and what does --reload do in production?
