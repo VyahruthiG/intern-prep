@@ -38,3 +38,7 @@
 - Did: built an /items API with create, list, get one, update and delete, storing items in a Python list. Used Pydantic models for the request body and response, and sent wrong data on purpose to read the 422 errors.
 - Confused me: how FastAPI knows a parameter comes from the body and not the URL.
 - Want to ask: since the data is lost every time the server restarts, how do real APIs keep it safe, and is PUT or PATCH better for updating an item?
+## Week 2, Day 3
+- Did: used Python's sqlite3 module to create students and marks tables with a foreign key, filled them with data, wrote 10 SQL queries (filters, counts, averages, joins, LEFT JOIN, HAVING), and practised INSERT, UPDATE and DELETE.
+- Confused me: nothing yet
+- Want to ask: why does SQLite have foreign keys switched off by default, and when would a real project move to PostgreSQL instead?
