@@ -42,3 +42,7 @@
 - Did: used Python's sqlite3 module to create students and marks tables with a foreign key, filled them with data, wrote 10 SQL queries (filters, counts, averages, joins, LEFT JOIN, HAVING), and practised INSERT, UPDATE and DELETE.
 - Confused me: nothing yet
 - Want to ask: why does SQLite have foreign keys switched off by default, and when would a real project move to PostgreSQL instead?
+## Week 2, Day 4
+- Did: built the Notes API with SQLite and five endpoints, split into main.py, db.py, models.py and routers/notes.py. Opened one database connection per request with a dependency, and checked that notes survive a server restart.
+- Confused me: how Depends(get_db) and yield work together to open and close the connection
+- Want to ask: what happens if two requests write at the same time?
