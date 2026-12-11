@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CORS demo</title>
+</head>
+<body>
+  <h1>CORS demo</h1>
+  <p>This page runs on <code id="origin"></code> and calls the API on port 8000.</p>
+  <button id="load">Load notes (GET)</button>
+  <button id="create">Create note (POST)</button>
+  <pre id="output">Click a button.</pre>
+
+  <script>
+    document.getElementById("origin").textContent = window.location.origin;
+    const output = document.getElementById("output");
+
+    async function call(url, options) {
+      try {
+        const response = await fetch(url, options);
+        const data = await response.json();
+        output.textContent = "Status " + response.status + "\n" + JSON.stringify(data, null, 2);
+      } catch (error) {
+        output.textContent = "Request failed: " + error.message +
+          "\n\nOpen the browser console (F12) to read the CORS error.";
+      }
+    }
+
+    document.getElementById("load").addEventListener("click", function () {
+      call("http://127.0.0.1:8000/notes");
+    });
+
+    document.getElementById("create").addEventListener("click", function () {
+      call("http://127.0.0.1:8000/notes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: "From the web page", content: "Created across origins" })
+      });
+    });
+  </script>
+</body>
+</html>

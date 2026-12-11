@@ -1,6 +1,6 @@
 import time
 from contextlib import asynccontextmanager
-
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, Request
 
 import config
@@ -22,6 +22,12 @@ async def lifespan(app):
 app = FastAPI(title="Notes API", lifespan=lifespan)
 app.include_router(notes.router)
 app.include_router(uploads.router)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=config.ALLOWED_ORIGINS,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.middleware("http")
 async def log_requests(request: Request, call_next):
