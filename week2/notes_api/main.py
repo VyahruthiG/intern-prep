@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from db import init_db
-from routers import notes
+from routers import notes, uploads
 
 
 @asynccontextmanager
@@ -13,7 +13,7 @@ async def lifespan(app):
 
 
 app = FastAPI(title="Notes API", lifespan=lifespan)
-app.include_router(notes.router)
+app.include_router(uploads.router)
 
 
 @app.get("/")
