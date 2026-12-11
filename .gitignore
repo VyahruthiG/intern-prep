@@ -8,3 +8,5 @@ scratch.py
 week1/day3/contacts.json
 week1/day4/contacts.json
 *.db
+week2/notes_api/uploads/
+*.log
