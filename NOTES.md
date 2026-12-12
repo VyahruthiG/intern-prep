@@ -46,3 +46,7 @@
 - Did: built the Notes API with SQLite and five endpoints, split into main.py, db.py, models.py and routers/notes.py. Opened one database connection per request with a dependency, and checked that notes survive a server restart.
 - Confused me: how Depends(get_db) and yield work together to open and close the connection
 - Want to ask: what happens if two requests write at the same time?
+## Week 2, Day 5
+- Did: added POST /upload that saves a file with a safe unique name and returns its name and size, added logging for every request with timing and levels, added CORS and proved it with a demo page on another port, and moved settings into .env.
+- Confused me: why the browser blocked the response even though the server returned 200, and what the preflight OPTIONS request is for.
+- Want to ask: where should uploaded files be stored in a real deployment, and how do I stop someone uploading a dangerous file with a harmless-looking name?
