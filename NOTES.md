@@ -46,3 +46,15 @@
 - Did: built the Notes API with SQLite and five endpoints, split into main.py, db.py, models.py and routers/notes.py. Opened one database connection per request with a dependency, and checked that notes survive a server restart.
 - Confused me: how Depends(get_db) and yield work together to open and close the connection
 - Want to ask: what happens if two requests write at the same time?
+## Week 2, Day 5
+- Did: added POST /upload that saves a file with a safe unique name and returns its name and size, added logging for every request with timing and levels, added CORS and proved it with a demo page on another port, and moved settings into .env.
+- Confused me: why the browser blocked the response even though the server returned 200, and what the preflight OPTIONS request is for.
+- Want to ask: where should uploaded files be stored in a real deployment, and how do I stop someone uploading a dangerous file with a harmless-looking name?
+## Week 2, Day 6
+- Did: wrote 19 pytest tests with FastAPI's TestClient, using a fixture that gives every test its own temporary database, and wrote a README with run steps for the Notes API. Merged everything with a pull request.
+- Confused me: how fixtures, tmp_path and monkeypatch fit together, and why TestClient needs a with block for the startup code to run.
+- Want to ask: how much testing is enough for a small API, and should tests run automatically on every push?
+
+## Week 2 summary
+- What I can now do: build a REST API with FastAPI, validate input with Pydantic, store data in SQLite so it survives restarts, split code into routers, upload files, log requests, handle CORS, read settings from .env, and test everything with pytest.
+- What is still unclear: dependency injection with Depends and yield, middleware order, what happens when two requests write at once
