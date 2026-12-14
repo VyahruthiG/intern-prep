@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat layout</title>
+  <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+  <div class="chat">
+    <header class="chat-header">
+      <h1>Chat</h1>
+      <a href="index.html">Back to notes</a>
+    </header>
+
+    <ul class="messages" aria-live="polite">
+      <li class="message assistant">Hi! How can I help you today?</li>
+      <li class="message user">What is an API?</li>
+      <li class="message assistant">An API lets one program ask another program for something and get an answer back, usually as JSON.</li>
+      <li class="message user">Can you give me an example?</li>
+      <li class="message assistant">Sure: your weather script asked a weather service for the temperature of a city, and the service sent the answer back.</li>
+      <li class="message user">Thanks, that makes sense.</li>
+    </ul>
+
+    <form class="composer" action="#" autocomplete="off">
+      <input type="text" name="message" placeholder="Type a message" aria-label="Message" required>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</body>
+</html>
