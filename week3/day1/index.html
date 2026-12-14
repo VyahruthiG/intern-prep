@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Notes</title>
+  <link rel="stylesheet" href="notes.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>My Notes</h1>
+    <nav>
+      <a href="index.html">Notes</a>
+      <a href="chat.html">Chat layout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="add-note" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add a note</h2>
+      <form action="#">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" maxlength="100" placeholder="Note title" required>
+
+        <label for="content">Note</label>
+        <textarea id="content" name="content" rows="4" placeholder="Write your note here"></textarea>
+
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <section class="notes" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Your notes</h2>
+      <ul class="note-list">
+        <li class="note">
+          <h3>Shopping list</h3>
+          <p>Milk, bread, eggs and a notebook.</p>
+          <time datetime="2026-12-10">10 Dec 2026</time>
+        </li>
+        <li class="note">
+          <h3>Study plan</h3>
+          <p>SQL on Wednesday, FastAPI on Thursday, tests on Saturday.</p>
+          <time datetime="2026-12-11">11 Dec 2026</time>
+        </li>
+        <li class="note">
+          <h3>Project ideas</h3>
+          <p>A weather bot, a quiz app, and a chat assistant.</p>
+          <time datetime="2026-12-12">12 Dec 2026</time>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Week 3, Day 1: a static page built with HTML and CSS.</p>
+  </footer>
+</body>
+</html>
