@@ -58,3 +58,8 @@
 ## Week 2 summary
 - What I can now do: build a REST API with FastAPI, validate input with Pydantic, store data in SQLite so it survives restarts, split code into routers, upload files, log requests, handle CORS, read settings from .env, and test everything with pytest.
 - What is still unclear: dependency injection with Depends and yield, middleware order, what happens when two requests write at once
+
+## Week 3, Day 1
+- Did: built a static notes page with a form and three sample notes, and a chat-style layout where the message list scrolls and the input stays at the bottom. Styled both with CSS variables, flexbox and a media query, and used DevTools to inspect the box model and test small screens.
+- Confused me: how flex: 1 makes the message list fill the space between the header and the input, and why box-sizing: border-box matters.
+- Want to ask: when should I use flexbox and when should I use CSS grid, and should I write CSS for phones first?
