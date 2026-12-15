@@ -63,3 +63,6 @@
 - Did: built a static notes page with a form and three sample notes, and a chat-style layout where the message list scrolls and the input stays at the bottom. Styled both with CSS variables, flexbox and a media query, and used DevTools to inspect the box model and test small screens.
 - Confused me: how flex: 1 makes the message list fill the space between the header and the input, and why box-sizing: border-box matters.
 - Want to ask: when should I use flexbox and when should I use CSS grid, and should I write CSS for phones first?
+## Week 3, Day 2
+- Did: built a counter and a to-do list in plain JavaScript. The list keeps tasks in an array of objects and redraws the page from that array after every change, with add, tick and remove, plus checks for empty and duplicate tasks.
+- Confused me: why the page must be redrawn from the data after every change, and how the arrow functions in filter and find work.
