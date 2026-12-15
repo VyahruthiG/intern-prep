@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>JavaScript practice</h1>
+    <nav>
+      <a href="counter.html">Counter</a>
+      <a href="todo.html">To-do list</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Counter</h2>
+      <p class="count" id="count" aria-live="polite">0</p>
+      <div class="button-row">
+        <button type="button" id="decrease">-1</button>
+        <button type="button" id="reset" class="secondary">Reset</button>
+        <button type="button" id="increase">+1</button>
+      </div>
+      <p class="hint" id="message"></p>
+    </section>
+  </main>
+
+  <script src="counter.js"></script>
+</body>
+</html>
