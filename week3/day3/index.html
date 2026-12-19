@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Notes (connected to the API)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>My Notes</h1>
+    <span class="api-status" id="api-status">Checking server...</span>
+  </header>
+
+  <main class="container">
+    <div class="banner error" id="error-banner" role="alert" hidden></div>
+
+    <section class="add-note" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add a note</h2>
+      <form id="note-form">
+        <label for="title">Title</label>
+        <input type="text" id="title" maxlength="100" placeholder="Note title" autocomplete="off">
+
+        <label for="content">Note</label>
+        <textarea id="content" rows="4" maxlength="5000" placeholder="Write your note here"></textarea>
+
+        <button type="submit" id="add-button">Add</button>
+      </form>
+    </section>
+
+    <section class="notes" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Your notes</h2>
+      <p class="hint" id="loading" hidden>Loading notes...</p>
+      <p class="hint" id="empty" hidden>No notes yet. Add one above.</p>
+      <ul class="note-list" id="note-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
