@@ -66,3 +66,7 @@
 ## Week 3, Day 2
 - Did: built a counter and a to-do list in plain JavaScript. The list keeps tasks in an array of objects and redraws the page from that array after every change, with add, tick and remove, plus checks for empty and duplicate tasks.
 - Confused me: why the page must be redrawn from the data after every change, and how the arrow functions in filter and find work.
+## Week 3, Day 3
+- Did: connected a plain HTML and JavaScript page to my Notes API with fetch. It lists notes on load, adds and deletes notes, and shows loading, empty and error messages. Compared a server that is off with a CORS block, and fixed CORS by adding an allowed origin in .env.
+- Confused me: why fetch does not throw on a 404 or 422 so I have to check response.ok
+- Want to ask: should the page redraw the whole list after every change or update only the changed note
