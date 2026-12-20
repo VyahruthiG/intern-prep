@@ -70,3 +70,7 @@
 - Did: connected a plain HTML and JavaScript page to my Notes API with fetch. It lists notes on load, adds and deletes notes, and shows loading, empty and error messages. Compared a server that is off with a CORS block, and fixed CORS by adding an allowed origin in .env.
 - Confused me: why fetch does not throw on a 404 or 422 so I have to check response.ok
 - Want to ask: should the page redraw the whole list after every change or update only the changed note
+## Week 3, Day 4
+- Did: built the notes page again in React with Vite. App holds the data in state, NoteList and AddNote are components that get props, and a useEffect loads the notes from my API with loading and error states. Fixed a CORS error by allowing port 5173 in the API settings.
+- Confused me: why state must be replaced with a new array instead of changed in place
+- Want to ask: why does React run effects twice in development
