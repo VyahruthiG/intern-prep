@@ -74,3 +74,7 @@
 - Did: built the notes page again in React with Vite. App holds the data in state, NoteList and AddNote are components that get props, and a useEffect loads the notes from my API with loading and error states. Fixed a CORS error by allowing port 5173 in the API settings.
 - Confused me: why state must be replaced with a new array instead of changed in place
 - Want to ask: why does React run effects twice in development
+## Week 3, Day 5
+- Did: installed Docker Desktop, ran hello-world and nginx with port mapping, wrote a Dockerfile and .dockerignore for my Notes API, built the image, ran it with --env-file and called it from my browser and from my frontend pages. Saw that data is lost when a container is removed.
+- Confused me: why the app must listen on 0.0.0.0 inside the container.
+- Want to ask: how do I keep the database after the container is deleted
