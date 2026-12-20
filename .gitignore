@@ -11,3 +11,5 @@ week1/day4/contacts.json
 week2/notes_api/uploads/
 *.log
 .pytest_cache/
+node_modules/
+dist/
