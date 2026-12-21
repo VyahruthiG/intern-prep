@@ -78,3 +78,11 @@
 - Did: installed Docker Desktop, ran hello-world and nginx with port mapping, wrote a Dockerfile and .dockerignore for my Notes API, built the image, ran it with --env-file and called it from my browser and from my frontend pages. Saw that data is lost when a container is removed.
 - Confused me: why the app must listen on 0.0.0.0 inside the container.
 - Want to ask: how do I keep the database after the container is deleted
+## Week 3, Day 6
+- Did: wrote a multi-stage Dockerfile for the React app (build with Node, serve with nginx) and a docker-compose.yml that starts the frontend and backend together with a health check and a named volume for the database. Checked that notes survive docker compose down and up, and are removed by down -v.
+- Confused me: nothing for now
+- Want to ask: how do real projects handle the API address for different environments
+
+## Week 3 summary
+- What I can now do: build a static page, add behaviour with JavaScript, call my API with fetch, build a React UI with components, state and effects, package the API and the UI in Docker images, and run everything with one docker compose up with data kept in a volume.
+- What is still unclear: useEffect dependencies, how CORS and ports interact in Docker, build-time versus run-time settings
