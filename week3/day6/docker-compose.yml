@@ -1,0 +1,35 @@
+name: notes-app
+
+services:
+  backend:
+    build: ../../week2/notes_api
+    ports:
+      - "8000:8000"
+    environment:
+      NOTES_DB: "/data/notes.db"
+      UPLOAD_DIR: "/data/uploads"
+      MAX_UPLOAD_MB: "5"
+      LOG_LEVEL: "INFO"
+      ALLOWED_ORIGINS: "http://localhost:8080,http://127.0.0.1:8080"
+    volumes:
+      - notes_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  frontend:
+    build:
+      context: ../day4/notes-ui
+      args:
+        VITE_API_URL: "http://localhost:8000"
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  notes_data:
