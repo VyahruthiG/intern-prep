@@ -86,3 +86,9 @@
 ## Week 3 summary
 - What I can now do: build a static page, add behaviour with JavaScript, call my API with fetch, build a React UI with components, state and effects, package the API and the UI in Docker images, and run everything with one docker compose up with data kept in a volume.
 - What is still unclear: useEffect dependencies, how CORS and ports interact in Docker, build-time versus run-time settings
+
+
+## Week 4, Day 1
+- Did: built a command-line chatbot with a system prompt, memory (the message list is resent every turn) and two tools, get_current_time and calculate. Watched the model choose the calculator for 234 * 17, then ran the tool in my own code and sent the result back. Wrote calculate with ast instead of eval so it cannot run arbitrary code.
+- Confused me: why the API has no memory of its own
+- Want to ask: how does the model decide whether to call a tool, and how many tools can I give it before it starts choosing wrongly?
