@@ -56,10 +56,26 @@ def calculate(expression):
         result = round(result, 10)
     return str(result)
 
+SENSOR_DATA = {
+    "kitchen": {"temperature_c": 24.5, "humidity_percent": 48},
+    "bedroom": {"temperature_c": 22.0, "humidity_percent": 55},
+    "living room": {"temperature_c": 23.5, "humidity_percent": 50},
+    "server room": {"temperature_c": 18.5, "humidity_percent": 35},
+    "garage": {"temperature_c": 16.0, "humidity_percent": 62},
+}
 
+
+def get_sensor_reading(room):
+    key = str(room).strip().lower().replace("_", " ").replace("-", " ")
+    reading = SENSOR_DATA.get(key)
+    if reading is None:
+        known = ", ".join(sorted(SENSOR_DATA))
+        return f"Error: no sensor in '{room}'. Known rooms: {known}"
+    return json.dumps({"room": key, **reading})
 TOOL_FUNCTIONS = {
     "get_current_time": get_current_time,
     "calculate": calculate,
+    "get_sensor_reading": get_sensor_reading,
 }
 
 TOOL_SCHEMAS = [
@@ -85,6 +101,23 @@ TOOL_SCHEMAS = [
                     }
                 },
                 "required": ["expression"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_sensor_reading",
+            "description": "Get the current temperature (in degrees Celsius) and humidity of one room from its sensor. Known rooms: kitchen, bedroom, living room, server room, garage. Call it once per room.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "room": {
+                        "type": "string",
+                        "description": "The room name, for example 'kitchen' or 'server room'.",
+                    }
+                },
+                "required": ["room"],
             },
         },
     },

@@ -92,3 +92,7 @@
 - Did: built a command-line chatbot with a system prompt, memory (the message list is resent every turn) and two tools, get_current_time and calculate. Watched the model choose the calculator for 234 * 17, then ran the tool in my own code and sent the result back. Wrote calculate with ast instead of eval so it cannot run arbitrary code.
 - Confused me: why the API has no memory of its own
 - Want to ask: how does the model decide whether to call a tool, and how many tools can I give it before it starts choosing wrongly?
+## Week 4, Day 2
+- Did: wrote the agent loop myself without a framework: ask the model, run the tools it requests, send the results back, and repeat until it answers or hits a step limit. Added a fake get_sensor_reading tool and logged every step with the tool, input and result. Tested the step limit, and wrote down five prompts where the agent failed.
+- Confused me: nothing yet
+- Want to ask: how do real agents decide when they are finished, and how do I stop a model from making up an answer when a tool fails?
