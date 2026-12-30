@@ -100,3 +100,6 @@
 - Did: extracted text from a public OSHA PDF with pypdf and kept the PDF page number for every chunk. Chunked it with 3 sizes (60, 150 and 300 words, 20 percent overlap), embedded 10 sentences with all-MiniLM-L6-v2, and ranked them by cosine similarity. Ran a comparison of the chunk sizes on 6 questions but did not write up the results.
 - Confused me: my curl download saved an HTML page instead of the PDF, so I had to download it in the browser.
 - Want to ask: how do I choose the chunk size for a different document?
+## Week 4, Day 4
+- Did: stored all chunks of the OSHA PDF in a persistent Chroma collection with the page number as metadata, wrote search(question, k=3), and joined retrieval, a prompt with the chunks and the LLM into one pipeline that returns the answer with page sources. The system prompt says to answer only from the context and to say I don't know otherwise.
+- Want to ask: should I add a minimum similarity score so the program says I don't know without even calling the LLM, and how do I stop the model citing a page it did not actually use?
