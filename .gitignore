@@ -13,3 +13,4 @@ week2/notes_api/uploads/
 .pytest_cache/
 node_modules/
 dist/
+output/

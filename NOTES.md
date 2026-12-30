@@ -96,3 +96,7 @@
 - Did: wrote the agent loop myself without a framework: ask the model, run the tools it requests, send the results back, and repeat until it answers or hits a step limit. Added a fake get_sensor_reading tool and logged every step with the tool, input and result. Tested the step limit, and wrote down five prompts where the agent failed.
 - Confused me: nothing yet
 - Want to ask: how do real agents decide when they are finished, and how do I stop a model from making up an answer when a tool fails?
+## Week 4, Day 3
+- Did: extracted text from a public OSHA PDF with pypdf and kept the PDF page number for every chunk. Chunked it with 3 sizes (60, 150 and 300 words, 20 percent overlap), embedded 10 sentences with all-MiniLM-L6-v2, and ranked them by cosine similarity. Ran a comparison of the chunk sizes on 6 questions but did not write up the results.
+- Confused me: my curl download saved an HTML page instead of the PDF, so I had to download it in the browser.
+- Want to ask: how do I choose the chunk size for a different document?
