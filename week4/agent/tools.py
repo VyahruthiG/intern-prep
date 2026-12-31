@@ -72,10 +72,31 @@ def get_sensor_reading(room):
         known = ", ".join(sorted(SENSOR_DATA))
         return f"Error: no sensor in '{room}'. Known rooms: {known}"
     return json.dumps({"room": key, **reading})
+SEARCH_K = 3
+DOCUMENT_NAME = "osha3080.pdf"
+
+
+def search_documents(query):
+    query = str(query).strip()
+    if query == "":
+        return "Error: the query is empty"
+
+    try:
+        from rag.store import search
+
+        hits = search(query, k=SEARCH_K)
+    except (RuntimeError, ImportError) as error:
+        return f"Error: {error}"
+
+    parts = [f"Excerpts from {DOCUMENT_NAME} (the OSHA booklet 'Hand and Power Tools'):"]
+    for hit in hits:
+        parts.append(f"[Page {hit['page']}] (similarity {hit['score']:.2f})\n{hit['text']}")
+    return "\n\n".join(parts)
 TOOL_FUNCTIONS = {
     "get_current_time": get_current_time,
     "calculate": calculate,
     "get_sensor_reading": get_sensor_reading,
+    "search_documents": search_documents,
 }
 
 TOOL_SCHEMAS = [
@@ -121,6 +142,23 @@ TOOL_SCHEMAS = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "search_documents",
+            "description": "Search the uploaded document, an OSHA booklet about the safe use of hand and power tools, and return the most relevant excerpts with their page numbers. Use it for any question about tool safety rules, hazards, equipment or what the document says. Write the query as a complete standalone phrase with the key terms, never with words like 'it' or 'that'.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "A standalone search query, for example 'safety precautions when using jacks'.",
+                    }
+                },
+                "required": ["query"],
+            },
+        },
+    },
 ]
 
 
@@ -139,4 +177,12 @@ def run_tool(name, arguments_json):
     try:
         return str(function(**arguments))
     except TypeError as error:
+        return f"Error: wrong arguments for {name}: {error}"    
+    try:
+        return str(function(**arguments))
+    except TypeError as error:
         return f"Error: wrong arguments for {name}: {error}"
+    except Exception as error:
+        return f"Error: {name} failed: {error}"
+    
+   
