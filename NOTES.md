@@ -103,3 +103,12 @@
 ## Week 4, Day 4
 - Did: stored all chunks of the OSHA PDF in a persistent Chroma collection with the page number as metadata, wrote search(question, k=3), and joined retrieval, a prompt with the chunks and the LLM into one pipeline that returns the answer with page sources. The system prompt says to answer only from the context and to say I don't know otherwise.
 - Want to ask: should I add a minimum similarity score so the program says I don't know without even calling the LLM, and how do I stop the model citing a page it did not actually use?
+## Week 4, Day 5
+- Did: wrapped my Chroma search as a search_documents tool next to calculate, get_current_time and get_sensor_reading, and updated the system prompt so the agent searches the document first, cites pages and writes standalone queries for follow-ups. After each turn the history keeps only the questions and final answers, so document excerpts are not re-sent every time. Wrote 10 test questions (document, calculation, both, follow-ups) and ran them.
+- Test result: the script passed 5 of 6, 3 skipped and 1 failed.
+- Observation: for  How many degrees colder is the server room than the kitchen?
+   rate limit, waiting 30 seconds (attempt 1 of 3)...
+   FAIL   steps 2   tools: get_sensor_reading   pages: none
+   answer: (no answer)
+   - tool calculate was not used
+- Confused me:why was the follow-up query bad
