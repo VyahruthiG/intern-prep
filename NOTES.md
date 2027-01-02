@@ -112,3 +112,6 @@
    answer: (no answer)
    - tool calculate was not used
 - Confused me:why was the follow-up query bad
+## Week 4, Day 6
+- Did: wrapped the agent in a FastAPI service with POST /upload (checks name, size, %PDF header and text), POST /chat (answer, tools used, pages, per-session history) and GET /health. Made the vector index work for any uploaded PDF, wrote a Dockerfile with CPU-only PyTorch and the embedding model baked in.
+- Want to ask: how do real services handle many users at once when the agent loop takes many seconds, and where should chat sessions be stored so they survive a restart?
