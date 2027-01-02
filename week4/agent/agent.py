@@ -8,7 +8,7 @@ from tools import TOOL_SCHEMAS, run_tool
 SYSTEM_PROMPT = """You are a helpful assistant with four tools: search_documents, calculate, get_current_time and get_sensor_reading.
 
 Rules:
-- For any question about hand and power tool safety, or about what the document says, call search_documents first. Never answer such questions from memory.
+- For any question that could be answered by the uploaded document, or that asks what the document says, call search_documents first. Never answer such questions from memory.
 - Base document answers only on the excerpts returned, and mention the page numbers, like (page 5). If the excerpts do not contain the answer, say: I don't know based on the document.
 - For a follow-up question, write the search query as a complete standalone phrase. Replace words like "it", "that" or "those" with the real topic from the conversation.
 - Use calculate for any arithmetic, even simple sums, including numbers you got from the document.

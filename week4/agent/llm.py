@@ -11,12 +11,14 @@ URL = "https://api.groq.com/openai/v1/chat/completions"
 
 
 class LLMError(Exception):
-    pass
+    def __init__(self, message, status_code=502):
+        super().__init__(message)
+        self.status_code = status_code
 
 
 def chat(messages, tools=None, temperature=0.3):
     if not API_KEY:
-        raise LLMError("No API key found. Copy .env.example to .env and add your key.")
+        raise LLMError("No API key found. Copy .env.example to .env and add your key.", 500)
 
     headers = {
         "Authorization": f"Bearer {API_KEY}",
@@ -39,9 +41,9 @@ def chat(messages, tools=None, temperature=0.3):
         raise LLMError(f"Network problem: {error}")
 
     if response.status_code == 401:
-        raise LLMError("The API key was rejected. Check GROQ_API_KEY in .env.")
+        raise LLMError("The API key was rejected. Check GROQ_API_KEY in .env.", 500)
     if response.status_code == 429:
-        raise LLMError("Rate limit reached. Wait a minute and try again.")
+        raise LLMError("Rate limit reached. Wait a minute and try again.", 429)
     if response.status_code != 200:
         raise LLMError(f"API error {response.status_code}: {response.text[:300]}")
 
