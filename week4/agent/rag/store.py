@@ -1,13 +1,18 @@
+import json
 import os
 
 import chromadb
+from dotenv import load_dotenv
 
 from rag.embedding import embed
 
+load_dotenv()
+
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
-DB_DIR = os.path.join(BASE_DIR, "chroma_db")
-COLLECTION_NAME = "osha_chunks"
-SOURCE_NAME = "osha3080.pdf"
+DATA_DIR = os.getenv("DATA_DIR", os.path.join(BASE_DIR, "storage"))
+DB_DIR = os.path.join(DATA_DIR, "chroma")
+INFO_PATH = os.path.join(DATA_DIR, "document.json")
+COLLECTION_NAME = "document_chunks"
 
 _client = None
 
@@ -15,6 +20,7 @@ _client = None
 def get_client():
     global _client
     if _client is None:
+        os.makedirs(DB_DIR, exist_ok=True)
         _client = chromadb.PersistentClient(path=DB_DIR)
     return _client
 
@@ -23,7 +29,21 @@ def get_collection():
     return get_client().get_or_create_collection(name=COLLECTION_NAME)
 
 
-def build_index(chunks, rebuild=True):
+def get_document_info():
+    try:
+        with open(INFO_PATH, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
+
+
+def save_document_info(info):
+    os.makedirs(DATA_DIR, exist_ok=True)
+    with open(INFO_PATH, "w", encoding="utf-8") as file:
+        json.dump(info, file)
+
+
+def build_index(chunks, source_name, rebuild=True):
     client = get_client()
     if rebuild:
         try:
@@ -40,7 +60,7 @@ def build_index(chunks, rebuild=True):
         documents=texts,
         embeddings=vectors.tolist(),
         metadatas=[
-            {"page": chunk["page"], "words": chunk["words"], "source": SOURCE_NAME}
+            {"page": chunk["page"], "words": chunk["words"], "source": source_name}
             for chunk in chunks
         ],
     )
@@ -51,7 +71,7 @@ def search(question, k=3):
     collection = get_collection()
     total = collection.count()
     if total == 0:
-        raise RuntimeError("The index is empty. Run index_pdf.py first.")
+        raise RuntimeError("No document has been uploaded yet. Ask the user to upload a PDF first.")
 
     query_vector = embed([question])[0].tolist()
     result = collection.query(

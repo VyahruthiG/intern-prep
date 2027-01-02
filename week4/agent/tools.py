@@ -73,7 +73,7 @@ def get_sensor_reading(room):
         return f"Error: no sensor in '{room}'. Known rooms: {known}"
     return json.dumps({"room": key, **reading})
 SEARCH_K = 3
-DOCUMENT_NAME = "osha3080.pdf"
+
 
 
 def search_documents(query):
@@ -82,13 +82,15 @@ def search_documents(query):
         return "Error: the query is empty"
 
     try:
-        from rag.store import search
+        from rag.store import get_document_info, search
 
         hits = search(query, k=SEARCH_K)
+        info = get_document_info()
     except (RuntimeError, ImportError) as error:
         return f"Error: {error}"
 
-    parts = [f"Excerpts from {DOCUMENT_NAME} (the OSHA booklet 'Hand and Power Tools'):"]
+    name = info["name"] if info else "the document"
+    parts = [f"Excerpts from {name}:"]
     for hit in hits:
         parts.append(f"[Page {hit['page']}] (similarity {hit['score']:.2f})\n{hit['text']}")
     return "\n\n".join(parts)
@@ -146,7 +148,7 @@ TOOL_SCHEMAS = [
         "type": "function",
         "function": {
             "name": "search_documents",
-            "description": "Search the uploaded document, an OSHA booklet about the safe use of hand and power tools, and return the most relevant excerpts with their page numbers. Use it for any question about tool safety rules, hazards, equipment or what the document says. Write the query as a complete standalone phrase with the key terms, never with words like 'it' or 'that'.",
+                        "description": "Search the PDF document the user has uploaded and return the most relevant excerpts with their page numbers. Use it for any question about what the document says, its contents or its topic. Write the query as a complete standalone phrase with the key terms, never with words like 'it' or 'that'.",
             "parameters": {
                 "type": "object",
                 "properties": {
